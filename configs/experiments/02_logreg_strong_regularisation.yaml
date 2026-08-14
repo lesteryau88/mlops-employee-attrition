@@ -1,0 +1,15 @@
+# Experiment 2: the opposite direction — heavy regularisation.
+# Question: does shrinking the coefficients improve generalisation?
+extends: ../config.yaml
+
+run:
+  name: logreg_C001
+  description: "Logistic regression, C=0.01 (strong regularisation)"
+
+model:
+  type: "logistic_regression"
+  params:
+    C: 0.01
+    max_iter: 2000
+    class_weight: "balanced"
+    solver: "lbfgs"

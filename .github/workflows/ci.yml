@@ -1,0 +1,131 @@
+name: MLOps Pipeline
+
+# The pipeline runs on every push to main and on every pull request that
+# targets main, so a broken preprocessing change is caught before review ends.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Tests. Nothing else runs until this is green.
+  # ---------------------------------------------------------------------------
+  test:
+    name: Test suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pull data from DVC remote
+        # The remote is a directory committed alongside the code, so this works
+        # on a fresh runner with no credentials.
+        run: dvc pull --verbose
+
+      - name: Verify the dataset arrived
+        run: |
+          test -f data/raw/employee_attrition.csv \
+            || (echo "dvc pull did not produce the dataset" && exit 1)
+          python -c "import pandas as pd; d = pd.read_csv('data/raw/employee_attrition.csv'); print(d.shape)"
+
+      - name: Run pytest
+        run: pytest tests/ -v
+
+  # ---------------------------------------------------------------------------
+  # 2. Training. Depends on the tests passing.
+  #    src/train.py exits 1 when a threshold in configs/config.yaml is missed,
+  #    which is what turns a quality regression into a red build.
+  # ---------------------------------------------------------------------------
+  train:
+    name: Train and gate on metrics
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pull data from DVC remote
+        run: dvc pull --verbose
+
+      - name: Train the model and enforce performance thresholds
+        run: python -m src.train --config configs/config.yaml
+
+      - name: Show the metrics that were recorded
+        run: cat reports/metrics.json
+
+      - name: Upload the trained model and metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-and-metrics
+          path: |
+            models/model.joblib
+            reports/metrics.json
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------
+  # 3. Drift monitoring. Informational: --no-fail keeps a drift alert from
+  #    turning the build red, because drift is a signal to investigate rather
+  #    than a defect in the commit that triggered the run. The HTML report is
+  #    published as an artifact for whoever picks up the alert.
+  # ---------------------------------------------------------------------------
+  drift-monitor:
+    name: Drift report
+    runs-on: ubuntu-latest
+    needs: train
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Pull data from DVC remote
+        run: dvc pull --verbose
+
+      - name: Run drift detection
+        run: python -m src.monitor_drift --scenario realistic --no-fail
+
+      - name: Upload the drift report
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          path: |
+            reports/drift_report.html
+            reports/drift_summary.json
+          retention-days: 14

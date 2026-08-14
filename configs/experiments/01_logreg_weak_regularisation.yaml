@@ -1,0 +1,15 @@
+# Experiment 1: loosen L2 regularisation on the baseline logistic regression.
+# Question: does the baseline underfit at C=1.0?
+extends: ../config.yaml
+
+run:
+  name: logreg_C10
+  description: "Logistic regression, C=10 (weaker regularisation)"
+
+model:
+  type: "logistic_regression"
+  params:
+    C: 10.0
+    max_iter: 2000
+    class_weight: "balanced"
+    solver: "lbfgs"

@@ -1,0 +1,19 @@
+# Experiment 3: swap the model family entirely.
+# Question: do non-linear interactions between tenure, income and overtime help?
+extends: ../config.yaml
+
+run:
+  name: random_forest_300
+
+preprocessing:
+  # Trees are scale-invariant, so standardisation is wasted work here.
+  scale_numeric: false
+
+model:
+  type: "random_forest"
+  params:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 4
+    class_weight: "balanced_subsample"
+    n_jobs: -1

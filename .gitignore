@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# Data — tracked by DVC, never by Git.
+# The .dvc pointer files ARE committed; the CSVs they point at are not.
+# ---------------------------------------------------------------------------
+data/raw/*
+!data/raw/*.dvc
+!data/raw/.gitignore
+data/processed/
+data/production/
+*.csv
+*.parquet
+*.feather
+# Exception: the small sample used by the test suite is committed on purpose,
+# so `pytest` works immediately after clone, before `dvc pull`.
+!data/sample/*.csv
+
+# ---------------------------------------------------------------------------
+# Model artifacts
+# ---------------------------------------------------------------------------
+models/
+*.joblib
+*.pkl
+*.h5
+*.onnx
+
+# ---------------------------------------------------------------------------
+# MLflow tracking store and artifacts
+# Regenerate locally with: bash run_experiments.sh
+# ---------------------------------------------------------------------------
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-journal
+*.db-wal
+*.db-shm
+
+# ---------------------------------------------------------------------------
+# Generated reports — the analysis in MONITORING.md is committed, the
+# multi-megabyte HTML it describes is not.
+# ---------------------------------------------------------------------------
+reports/*.html
+reports/metrics.json
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------------------------------------------------------------------------
+# Environments
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---------------------------------------------------------------------------
+# Tooling caches
+# ---------------------------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

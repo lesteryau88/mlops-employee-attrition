@@ -1,0 +1,23 @@
+# Experiment 5: same model as the baseline, but only the twelve features that
+# HR could realistically pull in real time.
+# Question: how much AUC do we give up for a much cheaper feature pipeline?
+extends: ../config.yaml
+
+run:
+  name: logreg_reduced_features
+  description: "Baseline model on a 12-feature subset"
+
+preprocessing:
+  feature_subset:
+    - "Age"
+    - "MonthlyIncome"
+    - "OverTime"
+    - "TotalWorkingYears"
+    - "YearsAtCompany"
+    - "YearsSinceLastPromotion"
+    - "JobLevel"
+    - "JobRole"
+    - "JobSatisfaction"
+    - "MaritalStatus"
+    - "BusinessTravel"
+    - "DistanceFromHome"

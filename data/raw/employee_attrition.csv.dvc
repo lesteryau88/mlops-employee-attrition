@@ -1,0 +1,5 @@
+outs:
+- md5: b5516f4eb872ba6fc074916f38459d65
+  size: 231834
+  hash: md5
+  path: employee_attrition.csv

@@ -1,0 +1,99 @@
+# =============================================================================
+# Baseline configuration for the employee-attrition MLOps pipeline.
+#
+# Every script in src/ reads its settings from a file like this one. Nothing
+# below should ever be hardcoded in the Python modules.
+#
+# To run a different experiment, copy this file into configs/experiments/,
+# change the values you care about, and pass it with --config.
+# =============================================================================
+
+run:
+  name: baseline_logreg
+  description: "Baseline logistic regression with balanced class weights"
+  random_state: 42
+
+data:
+  # Source used by src/make_dataset.py to build the raw file.
+  source_url: "https://raw.githubusercontent.com/IBM/employee-attrition-aif360/master/data/emp_attrition.csv"
+  raw_path: "data/raw/employee_attrition.csv"
+  sample_path: "data/sample/employee_attrition_sample.csv"
+  sample_rows: 400
+
+  target: "Attrition"
+  positive_label: "Yes"
+
+  # Constant or identifier columns that carry no signal.
+  drop_columns:
+    - "EmployeeCount"
+    - "EmployeeNumber"
+    - "Over18"
+    - "StandardHours"
+
+  # Fraction of rows in which src/make_dataset.py injects missing values, so
+  # the pipeline has to handle NaNs the way a real feed would.
+  missing_value_injection:
+    enabled: true
+    seed: 42
+    fraction: 0.08
+    columns:
+      - "TotalWorkingYears"
+      - "NumCompaniesWorked"
+      - "EnvironmentSatisfaction"
+      - "BusinessTravel"
+      - "MaritalStatus"
+
+  test_size: 0.2
+  stratify: true
+
+preprocessing:
+  numeric_impute_strategy: "median"      # median | mean | zero
+  categorical_impute_strategy: "most_frequent"   # most_frequent | constant
+  categorical_fill_value: "Unknown"      # used when strategy is "constant"
+  drop_first_dummy: false
+  scale_numeric: true
+
+  # Leave empty to use every column except the target and drop_columns.
+  # Populate it to run a reduced-feature-set experiment.
+  feature_subset: []
+
+model:
+  type: "logistic_regression"   # logistic_regression | random_forest | gradient_boosting | decision_tree
+  params:
+    C: 1.0
+    max_iter: 1000
+    class_weight: "balanced"
+    solver: "lbfgs"
+
+evaluation:
+  primary_metric: "roc_auc"
+  # The training script exits with code 1 if any threshold is not met.
+  thresholds:
+    roc_auc: 0.70
+    f1: 0.30
+    accuracy: 0.60
+
+mlflow:
+  # MLflow 3.x deprecated the file store, so runs go to a local SQLite backend.
+  # View them with: mlflow ui --backend-store-uri sqlite:///mlflow.db
+  tracking_uri: "sqlite:///mlflow.db"
+  artifact_location: "mlartifacts"
+  experiment_name: "employee-attrition"
+
+output:
+  model_dir: "models"
+  model_filename: "model.joblib"
+  metrics_path: "reports/metrics.json"
+  reports_dir: "reports"
+
+drift:
+  # Which slice of the data acts as the reference distribution.
+  reference_fraction: 0.6
+  # Scenario applied to the production slice by src/monitor_drift.py.
+  # none | realistic | severe
+  scenario: "realistic"
+  seed: 7
+  # Share of drifted columns above which the script exits with code 1.
+  drift_share_threshold: 0.3
+  report_path: "reports/drift_report.html"
+  summary_path: "reports/drift_summary.json"

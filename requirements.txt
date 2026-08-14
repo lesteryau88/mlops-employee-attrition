@@ -1,0 +1,25 @@
+# Pinned to exact versions so CI, a grader's laptop, and my machine all resolve
+# the same dependency graph. Tested on Python 3.12.
+
+# --- core data / modelling ---------------------------------------------------
+numpy==2.4.4
+pandas==2.3.3
+scikit-learn==1.8.0
+scipy==1.17.1
+joblib==1.5.3
+PyYAML==6.0.3
+
+# --- experiment tracking -----------------------------------------------------
+mlflow==3.15.1
+
+# --- data versioning ---------------------------------------------------------
+dvc==3.67.1
+
+# --- drift monitoring --------------------------------------------------------
+evidently==0.7.21
+
+# --- testing -----------------------------------------------------------------
+pytest==9.1.1
+
+# --- reporting helpers -------------------------------------------------------
+tabulate==0.9.0

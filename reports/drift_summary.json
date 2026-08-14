@@ -1,0 +1,235 @@
+{
+  "n_columns": 30,
+  "drifted_count": 11,
+  "drift_share": 0.36666666666666664,
+  "columns": [
+    {
+      "column": "OverTime",
+      "method": "Z-test p_value",
+      "score": 0.0,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "DistanceFromHome",
+      "method": "K-S p_value",
+      "score": 2.378706682443033e-86,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "Age",
+      "method": "K-S p_value",
+      "score": 3.698386624218189e-39,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "BusinessTravel",
+      "method": "chi-square p_value",
+      "score": 1.975809607917546e-22,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "YearsAtCompany",
+      "method": "K-S p_value",
+      "score": 1.984815013505778e-18,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "MonthlyIncome",
+      "method": "K-S p_value",
+      "score": 4.234283385247018e-15,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "EducationField",
+      "method": "chi-square p_value",
+      "score": 0.00022726421308914117,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "MaritalStatus",
+      "method": "chi-square p_value",
+      "score": 0.00022771906947688936,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "JobInvolvement",
+      "method": "chi-square p_value",
+      "score": 0.024022020361519097,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "DailyRate",
+      "method": "K-S p_value",
+      "score": 0.039398061324837655,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "StockOptionLevel",
+      "method": "chi-square p_value",
+      "score": 0.04924280573645874,
+      "threshold": 0.05,
+      "drifted": true
+    },
+    {
+      "column": "RelationshipSatisfaction",
+      "method": "chi-square p_value",
+      "score": 0.17242596384895414,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "Education",
+      "method": "chi-square p_value",
+      "score": 0.28608615625434286,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "Gender",
+      "method": "Z-test p_value",
+      "score": 0.286868651325368,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "JobRole",
+      "method": "chi-square p_value",
+      "score": 0.4040878497841363,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "TrainingTimesLastYear",
+      "method": "chi-square p_value",
+      "score": 0.42787084318473323,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "YearsSinceLastPromotion",
+      "method": "K-S p_value",
+      "score": 0.48590418841333327,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "PerformanceRating",
+      "method": "Z-test p_value",
+      "score": 0.49716094908539654,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "JobLevel",
+      "method": "chi-square p_value",
+      "score": 0.5731772030171671,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "Department",
+      "method": "chi-square p_value",
+      "score": 0.7333991418908219,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "YearsWithCurrManager",
+      "method": "K-S p_value",
+      "score": 0.7665541841478557,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "EnvironmentSatisfaction",
+      "method": "chi-square p_value",
+      "score": 0.7968736015260754,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "WorkLifeBalance",
+      "method": "chi-square p_value",
+      "score": 0.8464014031473206,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "JobSatisfaction",
+      "method": "chi-square p_value",
+      "score": 0.9404668754268224,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "TotalWorkingYears",
+      "method": "K-S p_value",
+      "score": 0.9659690352319863,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "PercentSalaryHike",
+      "method": "K-S p_value",
+      "score": 0.9779995661865393,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "NumCompaniesWorked",
+      "method": "K-S p_value",
+      "score": 0.9805967466709353,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "YearsInCurrentRole",
+      "method": "K-S p_value",
+      "score": 0.9825554742198351,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "MonthlyRate",
+      "method": "K-S p_value",
+      "score": 0.9864100755301568,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
+      "column": "HourlyRate",
+      "method": "K-S p_value",
+      "score": 0.9943274239532852,
+      "threshold": 0.05,
+      "drifted": false
+    }
+  ],
+  "scenario": "severe",
+  "threshold": 0.3,
+  "reference_rows": 882,
+  "current_rows": 588,
+  "performance_impact": {
+    "reference_roc_auc": 0.8492954947623418,
+    "current_roc_auc": 0.8103841846842966,
+    "roc_auc_delta": -0.03891131007804516,
+    "reference_f1": 0.5093457943925234,
+    "current_f1": 0.4359673024523161,
+    "f1_delta": -0.07337849194020729,
+    "reference_recall": 0.7622377622377622,
+    "current_recall": 0.851063829787234,
+    "recall_delta": 0.08882606754947187,
+    "reference_precision": 0.3824561403508772,
+    "current_precision": 0.29304029304029305,
+    "precision_delta": -0.08941584731058416
+  }
+}
