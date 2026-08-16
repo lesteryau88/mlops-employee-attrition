@@ -5,9 +5,7 @@ classifier predicts whether an employee will leave the company; the point of the
 project is everything around it — data versioning, experiment tracking, testing,
 CI/CD, and drift monitoring.
 
-[![MLOps Pipeline](https://github.com/USERNAME/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/USERNAME/REPO/actions/workflows/ci.yml)
-
-> Replace `USERNAME/REPO` in the badge URL above after pushing.
+[![MLOps Pipeline](https://github.com/lesteryau88/mlops-employee-attrition/actions/workflows/ci.yml/badge.svg)](https://github.com/lesteryau88/mlops-employee-attrition/actions/workflows/ci.yml)
 
 ---
 
@@ -17,13 +15,13 @@ CI/CD, and drift monitoring.
 data scientists, retrieved from IBM's own public repository
 ([`IBM/employee-attrition-aif360`](https://github.com/IBM/employee-attrition-aif360)).
 
-| Property | Value |
-|---|---|
-| Rows | 1,470 |
-| Columns | 35 (26 numeric, 9 categorical) |
-| Task | Binary classification |
-| Target | `Attrition` (Yes / No) |
-| Class balance | 16.1% positive |
+| Property       | Value                                             |
+| -------------- | ------------------------------------------------- |
+| Rows           | 1,470                                             |
+| Columns        | 35 (26 numeric, 9 categorical)                    |
+| Task           | Binary classification                             |
+| Target         | `Attrition` (Yes / No)                            |
+| Class balance  | 16.1% positive                                    |
 | Missing values | 590 cells across 5 columns (injected — see below) |
 
 **Prediction task:** given an employee's role, tenure, compensation, satisfaction
@@ -171,14 +169,14 @@ without running anything.
 
 ### The six runs
 
-| Run | Model | Change under test | ROC AUC | F1 | Accuracy |
-|---|---|---|---|---|---|
-| `logreg_C001` | Logistic regression | Strong regularisation (C=0.01) | **0.7887** | 0.4697 | 0.7619 |
-| `random_forest_300` | Random forest | Non-linear interactions | 0.7806 | 0.3544 | 0.8265 |
-| `gradient_boosting` | Gradient boosting | Boosted trees | 0.7789 | 0.2812 | 0.8435 |
-| `baseline_logreg` | Logistic regression | Baseline (C=1.0) | 0.7777 | 0.4328 | 0.7415 |
-| `logreg_C10` | Logistic regression | Weak regularisation (C=10) | 0.7766 | 0.4328 | 0.7415 |
-| `logreg_reduced_features` | Logistic regression | 12 features instead of 30 | 0.7446 | 0.4429 | 0.7347 |
+| Run                       | Model               | Change under test              | ROC AUC    | F1     | Accuracy |
+| ------------------------- | ------------------- | ------------------------------ | ---------- | ------ | -------- |
+| `logreg_C001`             | Logistic regression | Strong regularisation (C=0.01) | **0.7887** | 0.4697 | 0.7619   |
+| `random_forest_300`       | Random forest       | Non-linear interactions        | 0.7806     | 0.3544 | 0.8265   |
+| `gradient_boosting`       | Gradient boosting   | Boosted trees                  | 0.7789     | 0.2812 | 0.8435   |
+| `baseline_logreg`         | Logistic regression | Baseline (C=1.0)               | 0.7777     | 0.4328 | 0.7415   |
+| `logreg_C10`              | Logistic regression | Weak regularisation (C=10)     | 0.7766     | 0.4328 | 0.7415   |
+| `logreg_reduced_features` | Logistic regression | 12 features instead of 30      | 0.7446     | 0.4429 | 0.7347   |
 
 **What the sweep shows.** The heavily regularised linear model wins, and the whole
 spread across six configurations is 0.044 AUC. With 1,470 rows and 51 encoded
@@ -214,7 +212,7 @@ pytest tests/ -v
 
 **65 tests across three levels.**
 
-*Unit tests* (`test_preprocessing.py`) cover the four properties that make a
+_Unit tests_ (`test_preprocessing.py`) cover the four properties that make a
 preprocessing layer trustworthy: missing values are filled with the correct
 statistic, categoricals expand into mutually exclusive indicators, **no function
 mutates its input** (parametrised across five functions), and invalid input
@@ -228,7 +226,7 @@ is applied verbatim to a new frame whose own median would be different.
 `positive_label`, which would otherwise produce an all-zero target and a model
 that trains happily while predicting nothing.
 
-*Data validation tests* (`test_data_validation.py`) run against the real dataset:
+_Data validation tests_ (`test_data_validation.py`) run against the real dataset:
 required columns present, no duplicate rows, target confined to `{Yes, No}` with
 no missing labels and both classes present, numeric features inside plausible
 bounds (`Age` 18–100, `JobSatisfaction` 1–4, and so on), categoricals restricted
@@ -236,7 +234,7 @@ to known levels, missing values present but no column more than half empty. Thes
 catch upstream schema changes, corrupted exports, and silent unit changes — the
 failures that appear long after the model code was last touched.
 
-*Model validation tests* (`test_model.py`) check the prediction contract (shape,
+_Model validation tests_ (`test_model.py`) check the prediction contract (shape,
 dtype, probabilities within [0, 1], determinism) and two performance floors: at
 least 0.85 accuracy on synthetic data with planted signal, and at least 0.65 ROC
 AUC on the real dataset against a pipeline that reaches ~0.78. They also verify
@@ -289,11 +287,11 @@ It also **measures whether the drift matters**. When a trained model is present,
 it scores that model on both windows and reports the deltas, so the retrain
 decision rests on measured impact rather than on input distributions alone.
 
-| Scenario | Drifted | Share | AUC delta | Precision delta | Exit |
-|---|---|---|---|---|---|
-| `none` | 5 / 30 | 0.167 | +0.0128 | +0.0436 | 0 |
-| `realistic` | 10 / 30 | 0.333 | −0.0048 | −0.0390 | 1 |
-| `severe` | 11 / 30 | 0.367 | −0.0389 | −0.0894 | 1 |
+| Scenario    | Drifted | Share | AUC delta | Precision delta | Exit |
+| ----------- | ------- | ----- | --------- | --------------- | ---- |
+| `none`      | 5 / 30  | 0.167 | +0.0128   | +0.0436         | 0    |
+| `realistic` | 10 / 30 | 0.333 | −0.0048   | −0.0390         | 1    |
+| `severe`    | 11 / 30 | 0.367 | −0.0389   | −0.0894         | 1    |
 
 The `none` scenario is the key control: on an untouched random split, five
 features still flag as drifted. That false-positive floor is what makes the other
