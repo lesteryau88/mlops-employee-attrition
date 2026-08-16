@@ -1,7 +1,7 @@
 {
   "n_columns": 30,
-  "drifted_count": 11,
-  "drift_share": 0.36666666666666664,
+  "drifted_count": 10,
+  "drift_share": 0.3333333333333333,
   "columns": [
     {
       "column": "OverTime",
@@ -13,35 +13,28 @@
     {
       "column": "DistanceFromHome",
       "method": "K-S p_value",
-      "score": 2.378706682443033e-86,
+      "score": 3.216322016955699e-29,
       "threshold": 0.05,
       "drifted": true
     },
     {
       "column": "Age",
       "method": "K-S p_value",
-      "score": 3.698386624218189e-39,
+      "score": 1.521168975599235e-08,
       "threshold": 0.05,
       "drifted": true
     },
     {
       "column": "BusinessTravel",
       "method": "chi-square p_value",
-      "score": 1.975809607917546e-22,
-      "threshold": 0.05,
-      "drifted": true
-    },
-    {
-      "column": "YearsAtCompany",
-      "method": "K-S p_value",
-      "score": 1.984815013505778e-18,
+      "score": 8.222478582655214e-07,
       "threshold": 0.05,
       "drifted": true
     },
     {
       "column": "MonthlyIncome",
       "method": "K-S p_value",
-      "score": 4.234283385247018e-15,
+      "score": 9.288023791877894e-05,
       "threshold": 0.05,
       "drifted": true
     },
@@ -207,6 +200,13 @@
       "drifted": false
     },
     {
+      "column": "YearsAtCompany",
+      "method": "K-S p_value",
+      "score": 0.9864100755301568,
+      "threshold": 0.05,
+      "drifted": false
+    },
+    {
       "column": "HourlyRate",
       "method": "K-S p_value",
       "score": 0.9943274239532852,
@@ -214,22 +214,22 @@
       "drifted": false
     }
   ],
-  "scenario": "severe",
+  "scenario": "realistic",
   "threshold": 0.3,
   "reference_rows": 882,
   "current_rows": 588,
   "performance_impact": {
     "reference_roc_auc": 0.8492954947623418,
-    "current_roc_auc": 0.8103841846842966,
-    "roc_auc_delta": -0.03891131007804516,
+    "current_roc_auc": 0.8445387199586528,
+    "roc_auc_delta": -0.004756774803688968,
     "reference_f1": 0.5093457943925234,
-    "current_f1": 0.4359673024523161,
-    "f1_delta": -0.07337849194020729,
+    "current_f1": 0.4876543209876543,
+    "f1_delta": -0.021691473404869044,
     "reference_recall": 0.7622377622377622,
-    "current_recall": 0.851063829787234,
-    "recall_delta": 0.08882606754947187,
+    "current_recall": 0.8404255319148937,
+    "recall_delta": 0.07818776967713148,
     "reference_precision": 0.3824561403508772,
-    "current_precision": 0.29304029304029305,
-    "precision_delta": -0.08941584731058416
+    "current_precision": 0.34347826086956523,
+    "precision_delta": -0.03897787948131198
   }
 }

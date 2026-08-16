@@ -24,13 +24,13 @@ models/
 *.onnx
 
 # ---------------------------------------------------------------------------
-# MLflow tracking store and artifacts
-# Regenerate locally with: bash run_experiments.sh
+# MLflow tracking store and artifacts.
+# A tracking store is regenerated, not version-controlled. Recreate all six
+# runs locally in about a minute with: bash run_experiments.sh
 # ---------------------------------------------------------------------------
 mlruns/
 mlartifacts/
 mlflow.db
-mlflow.db-journal
 *.db-wal
 *.db-shm
 

@@ -25,6 +25,7 @@ import joblib
 import mlflow
 import mlflow.sklearn
 import pandas as pd
+from mlflow.models.signature import infer_signature
 from sklearn.model_selection import train_test_split
 
 from src.config import PROJECT_ROOT, Config, load_config, resolve_tracking_uri
@@ -247,22 +248,16 @@ def train(config: Config, gate: bool = True) -> dict[str, Any]:
 
 
 def setup_mlflow(config: Config) -> str:
-    """Point MLflow at the project's tracking backend and experiment.
+    """Point MLflow at the project's tracking store and experiment.
 
     Shared by ``train.py`` and ``compare_experiments.py`` so both always read
-    and write the same store.
+    and write the same store, regardless of the directory they run from.
     """
     tracking_uri = resolve_tracking_uri(
-        config.get("mlflow.tracking_uri", "sqlite:///mlflow.db")
+        config.get("mlflow.tracking_uri", "file:./mlruns")
     )
     mlflow.set_tracking_uri(tracking_uri)
-
-    experiment_name = config.get("mlflow.experiment_name", "default")
-    if mlflow.get_experiment_by_name(experiment_name) is None:
-        artifact_dir = PROJECT_ROOT / config.get("mlflow.artifact_location", "mlartifacts")
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        mlflow.create_experiment(experiment_name, artifact_location=artifact_dir.as_uri())
-    mlflow.set_experiment(experiment_name)
+    mlflow.set_experiment(config.get("mlflow.experiment_name", "default"))
     return tracking_uri
 
 
@@ -303,12 +298,17 @@ def _log_to_mlflow(
         mlflow.log_metric("n_numeric_features", len(numeric_cols))
         mlflow.log_metric("n_categorical_features", len(categorical_cols))
 
+        # The signature is built explicitly from a float64 view of the training
+        # matrix. One-hot encoding produces integer columns, and an integer
+        # column in a model signature cannot represent NaN, so MLflow would
+        # reject otherwise-valid inference payloads containing missing values.
+        example = X_train.head(3).astype("float64")
+        signature = infer_signature(example, model.predict(X_train.head(3)))
         mlflow.sklearn.log_model(
             sk_model=model,
-            name="model",
-            # Cast to float so the logged signature tolerates missing values at
-            # inference time; integer columns cannot represent NaN.
-            input_example=X_train.head(3).astype("float64"),
+            artifact_path="model",
+            input_example=example,
+            signature=signature,
         )
         if config.source:
             mlflow.log_artifact(str(config.source), artifact_path="config")

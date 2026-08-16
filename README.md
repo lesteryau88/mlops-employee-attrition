@@ -154,18 +154,20 @@ Every run logs the full flattened config, the data version and its source, seven
 evaluation metrics, feature counts, the Git commit, the config file itself as an
 artifact, and the fitted sklearn `Pipeline` via `mlflow.sklearn.log_model()`.
 
-MLflow 3.x deprecated the filesystem backend, so tracking uses a local SQLite
-store. Run the sweep and open the UI:
+Tracking uses the local `mlruns/` file store. Run the sweep and open the UI:
 
 ```bash
-bash run_experiments.sh
-mlflow ui --backend-store-uri sqlite:///mlflow.db
+bash run_experiments.sh   # about a minute; produces all six runs
+mlflow ui                 # then open http://localhost:5000
 ```
 
-`mlruns/`, `mlartifacts/`, and `mlflow.db` are gitignored — a tracking store is
-regenerated, not version-controlled. The exported comparison table in
-`reports/experiment_comparison.md` is committed so results are readable without
-running anything.
+MLflow is pinned to the 2.x line in `requirements.txt` because MLflow 3.x
+deprecates the file store in favour of a database backend.
+
+`mlruns/` is gitignored — a tracking store is regenerated, not
+version-controlled. The exported comparison table in
+`reports/experiment_comparison.md` is committed so the results are readable
+without running anything.
 
 ### The six runs
 
@@ -309,7 +311,7 @@ pip install -r requirements.txt
 dvc pull                                  # or: python -m src.make_dataset
 pytest tests/ -v                          # 65 tests
 bash run_experiments.sh                   # six runs + ranked comparison
-mlflow ui --backend-store-uri sqlite:///mlflow.db
+mlflow ui                                 # browse them at localhost:5000
 python -m src.monitor_drift               # drift report + impact measurement
 open reports/drift_report.html
 ```

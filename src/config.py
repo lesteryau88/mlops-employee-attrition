@@ -81,9 +81,12 @@ def _flatten(node: Any, prefix: str = "") -> dict[str, Any]:
 def resolve_tracking_uri(uri: str) -> str:
     """Make a relative MLflow tracking URI absolute against the project root.
 
-    Without this, ``sqlite:///mlflow.db`` would create a different database for
-    every directory a script happens to be launched from, and experiments would
-    scatter instead of accumulating in one place.
+    Without this, ``file:./mlruns`` would resolve against the current working
+    directory, so a script launched from a subdirectory would start a fresh
+    store and the runs would scatter instead of accumulating in one place.
+
+    Both ``file:`` and ``sqlite:///`` are handled, so switching the backend in
+    the config needs no code change.
     """
     for scheme in ("sqlite:///", "file:"):
         if uri.startswith(scheme):

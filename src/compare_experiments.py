@@ -28,8 +28,11 @@ DISPLAY_PARAMS = ["model.type", "run.name"]
 
 def fetch_runs(config: Config) -> pd.DataFrame:
     """Return every finished run in the configured experiment."""
+    # Only the tracking URI is set here, not the experiment: set_experiment()
+    # would create a missing experiment, hiding the "you have not run any
+    # experiments yet" error below behind an empty result set.
     mlflow.set_tracking_uri(
-        resolve_tracking_uri(config.get("mlflow.tracking_uri", "sqlite:///mlflow.db"))
+        resolve_tracking_uri(config.get("mlflow.tracking_uri", "file:./mlruns"))
     )
     experiment_name = config.get("mlflow.experiment_name", "default")
     experiment = mlflow.get_experiment_by_name(experiment_name)

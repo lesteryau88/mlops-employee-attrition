@@ -10,7 +10,9 @@ joblib==1.5.3
 PyYAML==6.0.3
 
 # --- experiment tracking -----------------------------------------------------
-mlflow==3.15.1
+# Pinned to the 2.x line: it keeps the `mlruns/` file-based tracking store,
+# which MLflow 3.x deprecates in favour of a database backend.
+mlflow==2.22.5
 
 # --- data versioning ---------------------------------------------------------
 dvc==3.67.1

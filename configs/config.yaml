@@ -74,10 +74,9 @@ evaluation:
     accuracy: 0.60
 
 mlflow:
-  # MLflow 3.x deprecated the file store, so runs go to a local SQLite backend.
-  # View them with: mlflow ui --backend-store-uri sqlite:///mlflow.db
-  tracking_uri: "sqlite:///mlflow.db"
-  artifact_location: "mlartifacts"
+  # Local file-based tracking store. View the runs with:
+  #   mlflow ui
+  tracking_uri: "file:./mlruns"
   experiment_name: "employee-attrition"
 
 output:
