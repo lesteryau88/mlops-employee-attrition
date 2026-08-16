@@ -44,8 +44,8 @@ constant or pure identifiers and are dropped via config, leaving 30 features.
 ## Quick start
 
 ```bash
-git clone https://github.com/USERNAME/REPO.git
-cd REPO
+git clone https://github.com/lesteryau88/mlops-employee-attrition.git
+cd mlops-employee-attrition
 
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
