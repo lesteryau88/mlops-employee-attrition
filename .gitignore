@@ -2,9 +2,9 @@
 # Data — tracked by DVC, never by Git.
 # The .dvc pointer files ARE committed; the CSVs they point at are not.
 # ---------------------------------------------------------------------------
-data/raw/*
-!data/raw/*.dvc
-!data/raw/.gitignore
+# (The raw CSV is covered by the *.csv rule below. Avoid `data/raw/*` with
+# negations: newer DVC/scmrepo releases then treat the whole folder as ignored
+# and `dvc pull` silently finds nothing.)
 data/processed/
 data/production/
 *.csv
