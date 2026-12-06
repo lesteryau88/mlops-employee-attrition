@@ -55,7 +55,7 @@ pytest tests/ -v    # 65 tests
 python -m src.train # train, log to MLflow, enforce thresholds
 ```
 
-Requires **Python 3.12**. Every dependency is pinned in `requirements.txt`.
+Requires **Python 3.12**. Every direct dependency is pinned in `requirements.txt`.
 
 If `dvc pull` is unavailable for any reason, `python -m src.make_dataset` rebuilds
 the identical file from source.
@@ -323,6 +323,11 @@ open reports/drift_report.html
 - **Drift is simulated.** The production window is a transformed slice of the same
   dataset, not genuinely new data, so it exercises the monitoring machinery
   without proving anything about the real world.
+- **Only direct dependencies are pinned.** Their own dependencies still float,
+  which broke `dvc pull` in December 2026 with no code change: a newer `scmrepo`
+  release began treating a `data/raw/*` ignore rule as hiding the whole folder,
+  so DVC skipped the pointer file and fetched nothing. CI caught it and the rule
+  was removed. A lock file (`pip-tools` or `uv`) would pin the full tree.
 - **The model is intentionally simple.** No hyperparameter search, no calibration,
   no feature engineering beyond imputation and one-hot encoding. Better numbers
   are available and were not the objective.
