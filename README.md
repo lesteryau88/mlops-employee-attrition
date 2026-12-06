@@ -131,7 +131,7 @@ and size — is committed.
 
 The DVC remote is a directory (`.dvcstore/`) committed alongside the code. That is
 a deliberate trade-off: an S3 or Google Drive remote would be more realistic, but
-a grader cannot authenticate to it. Committing the content-addressed blob keeps
+anyone cloning the repo would need credentials to reach it. Committing the content-addressed blob keeps
 `git clone && dvc pull` working with no credentials, on any machine, and in CI.
 For a real project this remote would be a cloud bucket and `.dvcstore/` would be
 gitignored.
@@ -318,7 +318,7 @@ open reports/drift_report.html
 
 ## Known limitations
 
-- **The DVC remote is committed to Git.** Convenient for grading, wrong for
+- **The DVC remote is committed to Git.** Convenient for reproducibility, wrong for
   production. A real deployment points at S3, GCS, or Azure Blob.
 - **Drift is simulated.** The production window is a transformed slice of the same
   dataset, not genuinely new data, so it exercises the monitoring machinery
